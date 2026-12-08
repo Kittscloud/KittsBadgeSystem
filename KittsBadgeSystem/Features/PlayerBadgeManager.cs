@@ -43,8 +43,6 @@ internal sealed class PlayerBadgeManager
         if (!_running)
             return;
 
-        Timing.OnPreExecute -= CheckCoroutine;
-
         _rainbowPositions.Clear();
         _managedPlayers.Clear();
         VisibilityChanged.Clear();
