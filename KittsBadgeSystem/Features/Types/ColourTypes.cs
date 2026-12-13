@@ -57,7 +57,8 @@ public static class ColourTypes
     public static readonly IReadOnlyDictionary<Colour, ColourInfo> OtherColours = new Dictionary<Colour, ColourInfo>
     {
         [Colour.Clear] = new("Clear", "default", Colour.Clear, Color.clear),
-        [Colour.Rainbow] = new("Rainbow", "rainbow", Colour.Rainbow, () => Color.HSVToRGB(Mathf.Repeat(Time.time * 0.125f, 1f), 1f, 1f))
+        [Colour.Rainbow] = new("Rainbow", "rainbow", Colour.Rainbow, () => Color.HSVToRGB(Mathf.Repeat(Time.time * 0.125f, 1f), 1f, 1f)),
+        [Colour.Role] = new("Colour of Role", "rolecolour", Colour.Role, player => player.RoleBase.RoleColor), // MUST use .Colour(Player) to get the correct colour
     };
 
     public static readonly IReadOnlyDictionary<Colour, ColourInfo> All = ServerColours.Concat(GlobalColours).Concat(OtherColours).ToDictionary(x => x.Key, x => x.Value);
@@ -79,4 +80,22 @@ public static class ColourTypes
 
     public static bool TryGet(string value, out ColourInfo colour) =>
         _lookup.TryGetValue(value, out colour);
+
+    public static bool TryGet(Color color, out ColourInfo colour)
+    {
+        foreach (var entry in All)
+        {
+            if (entry.Key == Colour.Rainbow || entry.Key == Colour.Role)
+                continue;
+
+            if (entry.Value.CachedColour.Equals(color))
+            {
+                colour = entry.Value;
+                return true;
+            }
+        }
+
+        colour = default;
+        return false;
+    }
 }

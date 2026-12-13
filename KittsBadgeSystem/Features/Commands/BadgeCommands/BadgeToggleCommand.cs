@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsBadgeSystem.Features.Database;
-using KittsBadgeSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -14,15 +12,9 @@ internal sealed class BadgeToggleCommand : ICommand
 
     public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
     {
-        BadgeData data = Player.Get(sender).GetBadgeData();
+        bool newToggle = Player.Get(sender).ToggleBadgeEnabled();
 
-        data.BadgeEnabled = !data.BadgeEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Badge {(data.BadgeEnabled ? "enabled" : "disabled")}.";
+        response = $"Badge {(newToggle ? "enabled" : "disabled")}.";
 
         Log.Debug("BadgeToggleCommand", Player.Get(sender)?.DisplayName);
         return true;

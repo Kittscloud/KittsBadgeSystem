@@ -1,7 +1,11 @@
 # KittsBadgeSystem Changelog
 
-## Version 0.1.7
-- Updated `Dependencies` - Updated to the latest dependencies.
+## Version 0.2.0-beta1
+- Added `Role` colour - Added a colour that sets badge colour to player's role colour.
+- Added `BadgeManager` - Added quick functions to change badge data.
+- Updated `Dependencies` - Updated to the pre-release dependencies.
+- Updated `ColourTypes` - Can now get a `ColourInfo` with a `Color`.
+- Updated `ColourInfo` - Made some properties public.
 
 ## Version 0.1.6
 - Fixed `CoroutineHandle` - Fixed a bug where killing all coroutines would kill the plugin.

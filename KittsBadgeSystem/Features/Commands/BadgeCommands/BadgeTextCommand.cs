@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsBadgeSystem.Features.Database;
-using KittsBadgeSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -20,15 +18,9 @@ internal sealed class BadgeTextCommand : ICommand
             return false;
         }
 
-        BadgeData data = Player.Get(sender).GetBadgeData();
+        Player.Get(sender).SetBadgeText(string.Join(" ", arguments));
 
-        data.BadgeText = string.Join(" ", arguments);
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Badge text updated to {data.BadgeText}";
+        response = $"Badge text updated to {string.Join(" ", arguments)}";
 
         Log.Debug("BadgeTextCommand", Player.Get(sender)?.DisplayName);
         return true;

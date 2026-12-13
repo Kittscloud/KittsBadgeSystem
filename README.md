@@ -100,13 +100,20 @@ A really simple example of using this plugin could be the colour being changed t
 ```cssharp
 public override void OnPlayerJumped(PlayerJumpedEventArgs ev)
 {
-    ev.Player.GetBadgeData().BadgeColour = ColourTypes.Random().EnumColour;
-
-    // If you're not using MonogoDB you will need to update the JsonCache as shown below
-    DatabaseJson.SaveJsonCache();
-    // If you are using MongoDB it will automatically update to the database
+    ev.Player.SetBadgeColour(ColourTypes.Random().EnumColour);
 }
 ```
+
+### BadgeManager Class
+| Parameter / Method              | Type / Return Type | Description                                                                        |
+|---------------------------------|--------------------|------------------------------------------------------------------------------------|
+| `SetBadgeColour(Colour)`        | `void`             | Sets the player's badge colour using a `Colour` enum value.                        |
+| `ResetBadge()`                  | `void`             | Resets the player's badge settings to their default values and disables the badge. |
+| `SetBadgeText(string)`          | `void`             | Sets the text displayed on the player's badge.                                     |
+| `SetBadgeEnabled(bool)`         | `void`             | Sets whether the player's badge is enabled.                                        |
+| `ToggleBadgeEnabled()`          | `bool`             | Toggles the player's badge enabled state and returns the resulting state.          |
+| `SetBadgeRainbowEnabled(bool)`  | `void`             | Sets whether the player's badge rainbow effect is enabled.                         |
+| `ToggleBadgeRainbowEnabled()`   | `bool`             | Toggles the player's badge rainbow effect and returns the resulting state.         |
 
 ## Found a bug or have feedback?
 If you have found a bug please make an issue on GitHub or the quickest way is to message me on discord at `kittscloud`.

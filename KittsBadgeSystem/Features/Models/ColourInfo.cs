@@ -1,4 +1,5 @@
 ﻿using KittsBadgeSystem.Features.Enums;
+using LabApi.Features.Wrappers;
 using System;
 using UnityEngine;
 
@@ -8,21 +9,24 @@ public readonly struct ColourInfo
 {
     public string DisplayName { get; }
     public string InternalName { get; }
-
     public Colour EnumColour { get; }
 
-    private readonly Func<Color> _colourGetter;
-    private readonly Color? _cachedColour;
+    public readonly Func<Color> ColourGetter;
+    public readonly Func<Player, Color> PlayerColourGetter;
+    public readonly Color? CachedColour;
 
-    public Color Colour => _cachedColour ?? _colourGetter();
+    public Color Colour() => CachedColour ?? ColourGetter?.Invoke() ?? Color.clear;
+    public Color Colour(Player player) => CachedColour ?? PlayerColourGetter?.Invoke(player) ?? ColourGetter?.Invoke() ?? Color.clear;
 
     public ColourInfo(string name, string internalName, Colour enumColour, Color staticColour)
     {
         DisplayName = name;
         InternalName = internalName;
         EnumColour = enumColour;
-        _colourGetter = () => staticColour;
-        _cachedColour = staticColour;
+
+        ColourGetter = null;
+        PlayerColourGetter = null;
+        CachedColour = staticColour;
     }
 
     public ColourInfo(string name, string internalName, Colour enumColour, Func<Color> colourFunc)
@@ -30,7 +34,20 @@ public readonly struct ColourInfo
         DisplayName = name;
         InternalName = internalName;
         EnumColour = enumColour;
-        _colourGetter = colourFunc;
-        _cachedColour = null;
+
+        ColourGetter = colourFunc;
+        PlayerColourGetter = null;
+        CachedColour = null;
+    }
+
+    public ColourInfo(string name, string internalName, Colour enumColour, Func<Player, Color> dynamicColour)
+    {
+        DisplayName = name;
+        InternalName = internalName;
+        EnumColour = enumColour;
+
+        ColourGetter = null;
+        PlayerColourGetter = dynamicColour;
+        CachedColour = null;
     }
 }

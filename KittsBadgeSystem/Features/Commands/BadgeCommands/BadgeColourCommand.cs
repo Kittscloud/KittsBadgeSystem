@@ -1,5 +1,4 @@
 ﻿using CommandSystem;
-using KittsBadgeSystem.Features.Database;
 using KittsBadgeSystem.Features.Models;
 using KittsBadgeSystem.Features.Types;
 using LabApi.Features.Wrappers;
@@ -28,11 +27,7 @@ internal sealed class BadgeColourCommand : ICommand
             return false;
         }
 
-        Player.Get(sender).GetBadgeData().BadgeColour = colour.EnumColour;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        Player.Get(sender).SetBadgeColour(colour.EnumColour);
 
         response = $"Badge colour set to {colour.EnumColour}.";
 

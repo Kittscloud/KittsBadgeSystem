@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsBadgeSystem.Features.Database;
-using KittsBadgeSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -27,15 +25,9 @@ internal sealed class AdminBadgeRainbowCommand : ICommand
             return false;
         }
 
-        BadgeData data = player.GetBadgeData();
+        bool newToggle = player.ToggleBadgeRainbowEnabled();
 
-        data.RainbowEnabled = !data.RainbowEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Rainbow {(data.RainbowEnabled ? "enabled" : "disabled")}.";
+        response = $"Rainbow {(newToggle ? "enabled" : "disabled")}.";
 
         Log.Debug("AdminBadgeRainbowCommand", $"{Player.Get(sender)?.DisplayName} changed {player.DisplayName}");
         return true;

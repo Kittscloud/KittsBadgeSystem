@@ -150,6 +150,14 @@ internal sealed class PlayerBadgeManager
         if (data.BadgeColour == Colour.Clear)
             return player.UserGroup.BadgeColor;
 
+        if (data.BadgeColour == Colour.Role)
+        {
+            if (!ColourTypes.TryGet(ColourTypes.Get(Colour.Role).Colour(player), out ColourInfo colourInfo))
+                return player.UserGroup.BadgeColor;
+
+            return colourInfo.InternalName;
+        }
+
         if (data.RainbowEnabled)
         {
             if (!_rainbowPositions.ContainsKey(player))

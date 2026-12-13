@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsBadgeSystem.Features.Database;
-using KittsBadgeSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -20,15 +18,7 @@ internal sealed class BadgeResetCommand : ICommand
             return false;
         }
 
-        BadgeData data = Player.Get(sender).GetBadgeData();
-
-        data.BadgeEnabled = false;
-        data.BadgeColour = Enums.Colour.Clear;
-        data.BadgeText = "";
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        Player.Get(sender).ResetBadge();
 
         response = $"Reset badge";
 
