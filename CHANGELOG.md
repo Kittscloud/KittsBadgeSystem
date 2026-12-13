@@ -1,5 +1,8 @@
 # KittsBadgeSystem Changelog
 
+## Version 0.2.0-beta2
+- Fixed `Version` - Fixed version string.
+
 ## Version 0.2.0-beta1
 - Added `Role` colour - Added a colour that sets badge colour to player's role colour.
 - Added `BadgeManager` - Added quick functions to change badge data.
